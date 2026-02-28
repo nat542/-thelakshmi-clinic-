@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshmi Clinic - Our Care, Your Health</title>
+    
+    <!-- BOOTSTRAP 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #2a5298;
+            --primary-gold: #ffd700;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            min-height: 100vh;
+            background: url(image/index.webp) center/cover no-repeat;
+            color: beige;
+            display: flex;
+            align-items: center;
+            position: relative;
+            
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+            
+        }
+        
+        /* ABOUT SECTION - CENTER ALIGNED */
+        .about-text {
+            padding: 2rem !important;
+            text-align: center; /* 👈 CENTER ALIGNMENT ADDED */
+        }
+        
+        .about-text p {
+            text-align: center; /* 👈 PARAGRAPH CENTER ALIGNMENT */
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .about-text h2 {
+            text-align: center;
+        }
+        
+        .about-text blockquote {
+            text-align: center;
+        }
+        
+        /* REST OF YOUR STYLES (unchanged) */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.2;
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 2rem; }
+        }
+        
+        .appointment-btn {
+            background: linear-gradient(135deg, var(--primary-gold), #ffed4a);
+            color: var(--primary-blue) !important;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: inline-block;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        
+        .appointment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+            color: var(--primary-blue) !important;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+        }
+        
+        .navbar.scrolled {
+            background: white !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand img { max-height: 45px; width: auto; }
+        .navbar-nav .nav-link { font-weight: 600; padding: 0.5rem 1rem !important; }
+        
+        /* STATS */
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), #1e3c72);
+            color: white;
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .stat-card:hover { transform: translateY(-10px); }
+        .stat-number { font-size: clamp(1.5rem, 8vw, 3rem); font-weight: bold; margin-bottom: 0.5rem; }
+        
+        /* SERVICES */
+        .service-card {
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-blue);
+            height: 100%;
+            padding: 2rem 1.5rem;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .service-icon {
+            font-size: clamp(2rem, 10vw, 3rem);
+            background: linear-gradient(135deg, var(--primary-blue), #1e3c72);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        /* CONTACT */
+        .contact-section { background: linear-gradient(135deg, var(--primary-blue), #1e3c72); }
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .contact-item i { font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 1rem; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-text, .service-card, .stat-card, .contact-item { 
+                padding: 1.5rem 1rem; margin-bottom: 1.5rem; 
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container { padding-left: 15px; padding-right: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light" id="main-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="image/logo.png" alt="Lakshmi Clinic" class="rounded"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><b>Home</b></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><b>About</b></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services"><b>Services</b></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><b>Contact</b></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content d-flex align-items-center text-center text-white w-100">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-8 px-3">
+                        <h1 class="display-4 fw-bold mb-4">Lakshmi Clinic</h1>
+                        <p class="lead mb-4"><b>Our Care, Your Health</b></p>
+                        <a href="lakshmi clinic.html" class="appointment-btn btn btn-lg">
+                            <i class="fas fa-calendar-check me-2"></i>Book Appointment Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT - NOW PERFECTLY CENTER ALIGNED -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4 g-lg-5 align-items-center">
+                <div class="col-lg-6 order-lg-1 order-2">
+                    <div class="about-text bg-white rounded-4 shadow-lg">
+                        <h2 class="text-center text-primary mb-4">Our Story</h2>
+                        <p class="lead mb-4"><strong>8+ Years of Dedicated Service:</strong> Lakshmi Clinic has been a trusted healthcare partner providing compassionate care to families across
+                            <br> Tamil Nadu.
+                        Founded with a vision to deliver quality healthcare<br> with a personal touch, our clinic combines modern medical practices with traditional values.</p>
+                        <blockquote class="text-center text-primary fst-italic fs-5 mt-4 p-3 bg-light rounded">
+                            "Your health is our priority, your smile is our reward."
+                        </blockquote>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-2 order-1">
+                    <div class="row g-3 g-lg-4">
+                        <div class="col-6"><div class="stat-card h-100"><div class="stat-number">8+</div><div>Years Experience</div></div></div>
+                        <div class="col-6"><div class="stat-card h-100"><div class="stat-number">10000+</div><div>Patients Served</div></div></div>
+                        <div class="col-6"><div class="stat-card h-100"><div class="stat-number">24/7</div><div>Emergency Ready</div></div></div>
+                        <div class="col-6"><div class="stat-card h-100"><div class="stat-number">Expert</div><div>Medical Team</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="text-center display-4 fw-bold text-primary mb-5">Comprehensive Services</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                        <h3 class="h4 fw-bold text-primary mb-3">General Medicine</h3>
+                        <p>Complete health assessments, preventive care, and treatments for adults and children of all ages.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-child"></i></div>
+                        <h3 class="h4 fw-bold text-primary mb-3">Pediatrics</h3>
+                        <p>Specialized care for infants, children, and adolescents with personalized treatment plans.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3 class="h4 fw-bold text-primary mb-3">Emergency Care</h3>
+                        <p>Round-the-clock emergency services for urgent medical conditions and accidents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT - FIXED EMAIL LINK -->
+    <section id="contact" class="contact-section py-5 text-white">
+        <div class="container">
+            <h2 class="text-center display-4 fw-bold mb-5">Get In Touch Today</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt text-warning mb-3"></i>
+                        <h3 class="h4 mb-3">Visit Us</h3>
+                        <p class="mb-0">No.57 Mannar Swamy Koil<br>Tindivanam, Villupuram. 604001</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-phone text-warning mb-3"></i>
+                        <h3 class="h4 mb-3">Contact Us</h3>
+                        <p class="mb-0 fw-bold fs-5">
+                            <a href="tel:+917397297108" class="text-white text-decoration-none">
+                                📞 +91 7397297108
+                            </a><br>
+                            <a href="mailto:admin@thelakshmiclinic.com?subject=Appointment%20Request&body=Hello%20Lakshmi%20Clinic,%0A%0AI%20need%20an%20appointment." 
+                               class="text-warning fw-normal">
+                                📧 admin@thelakshmiclinic.com
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-clock text-warning mb-3"></i>
+                        <h3 class="h4 mb-3">Clinic Hours</h3>
+                        <p><strong>Morning:</strong> 9:00 AM - 2:00 PM<br><strong>Evening:</strong> 5:00 PM - 9:00 PM<br><small>Mon - Sat</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-light py-4 text-center">
+        <div class="container">
+            <p class="mb-2">Lakshmi Clinic | <strong>Our Care, Your Health</strong></p>
+            <p class="mb-0 small">Tindivanam, Tamil Nadu</p>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
